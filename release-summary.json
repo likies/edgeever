@@ -1,32 +1,35 @@
 {
-  "version": "2.47.0",
+  "version": "2.55.0",
   "changes": {
     "en-US": [
-      "Added OpenCode as a built-in local ACP agent on desktop with cross-platform executable discovery across common installation methods and EdgeEver note-access MCP integration. Thanks to @springeye (#976).",
-      "Remember sort preferences per notebook on the current client and order numbered note titles naturally across numeric sections (such as 1.2 before 1.10) and common Chinese numerals; after applying database migrations through 0114, existing notes backfill the natural title index automatically in the background. Thanks to @sivdead (#1010).",
-      "Added a 'Wide content' reading toggle on public share pages and public notebook sites to expand note body width across the available space between navigation rails on wide screens or zoomed-out views. Thanks to @sivdead (#1009).",
-      "Added an 'Open with' action for mobile note attachments to open cached files such as large PDFs directly in external system readers and apps.",
-      "Surface sanitized AI gateway error reasons instead of bare HTTP status codes across model discovery, connection checks, direct generation, AI sidebar chat diagnostics, and speech transcription. Thanks to @springeye (#1013).",
-      "Fixed mobile note creation losing or delaying shared and newly uploaded images or attachments by persisting materialized notes immediately with automatic save status feedback and background recovery.",
-      "Fixed authentication bookkeeping timestamp updates failing entire requests with HTTP 500 when database writes are rejected (such as when D1 free-tier daily row-write quota is exhausted). Thanks to @solider245 (#1007)."
+      "Added support for merging contiguous cells (horizontally or vertically) and splitting merged cells in note tables via the toolbar and context menu, preserving structure across Markdown source mode and all clients.",
+      "Structured tables now allow setting any single text column as a row note entry: clicking a row title creates or opens a linked note in the same notebook with two-way title sync and a compact link back to the table (includes a new database migration; back up before upgrading). Thanks to @sivdead (#1051).",
+      "Clicking a long cell in a structured table now opens a floating popover to view, edit, and copy the full content without widening the column.",
+      "Added a document outline drawer to the mobile Web, Android, and iOS editors so you can browse headings and jump to sections quickly on small screens.",
+      "Widened the default H1–H6 heading size hierarchy across Web, exports, and mobile editors, and scaled table header font sizes proportionally with the body text size setting.",
+      "Added sidebar, notification, editor action, and task query APIs to the plugin platform and moved built-in Todos to the official Tasks plugin (edgeever-tasks v0.7.0) in the Plugin Marketplace; install it from the marketplace if you use Todos.",
+      "The \"Shared with me\" sidebar entry now appears only when notes have actually been shared with you.",
+      "Fixed table column sizing on mobile Web, Android, and iOS so multi-column tables no longer collapse into overly narrow single-word columns."
     ],
     "zh-CN": [
-      "桌面端新增内置本地 ACP Agent「OpenCode」，支持自动识别各平台常见安装路径并为会话接入 EdgeEver 笔记访问能力。感谢 @springeye（#976）。",
-      "支持按笔记本独立记忆当前客户端的排序偏好，标题排序支持阿拉伯数字章节（如 1.2、1.10）与常见中文序号按数值自然排序；升级并应用截至 0114 的数据库迁移后，既有笔记会在后台自动完成排序索引回填。感谢 @sivdead（#1010）。",
-      "公开分享页与公开笔记本站点新增「加宽正文」阅读开关，开启后可在宽屏或浏览器缩小显示时充分利用两侧导航之间的阅读空间。感谢 @sivdead（#1009）。",
-      "移动端附件操作菜单新增「用其他应用打开」入口，支持复用本地缓存将大体积 PDF 等附件直接交给系统阅读器或外部应用打开。",
-      "AI 模型服务请求失败时提取并脱敏展示网关返回的具体错误原因（覆盖模型列表拉取、连通性测试、直连生成、AI 侧边栏对话与语音转写），避免仅显示裸 HTTP 状态码。感谢 @springeye（#1013）。",
-      "修复移动端新建笔记时系统分享导入或新上传的图片与附件未及时落盘的问题，上传后立即创建并自动保存笔记，同时准确展示保存状态并在切后台时兜底恢复资源引用。",
-      "修复认证过程中刷新令牌或会话最近使用时间写入失败（如 D1 免费版每日写入配额耗尽）时导致只读等正常请求返回 500 错误的问题。感谢 @solider245（#1007）。"
+      "正文表格支持选中连续单元格合并（横向/纵向）以及拆分已合并单元格，可通过工具栏或右键菜单操作，并在 Markdown 源码模式与跨端渲染中保留表格结构。",
+      "多维表格支持将任意单个文本列设为笔记入口，点击行标题即可在同笔记本创建或打开关联行笔记，支持标题双向同步与紧凑表格返链（本次包含新数据库迁移，升级前建议先备份）。感谢 @sivdead（#1051）。",
+      "多维表格长文本单元格点击后可通过悬浮浮层展开查看、编辑与一键复制，无需拉宽列宽。",
+      "移动端 Web、Android 与 iOS 编辑器新增文档大纲抽屉，可在小屏设备上快速浏览标题结构并跳转至对应章节。",
+      "优化 Web、导出与移动端默认 H1–H6 标题字号层级，并使表格表头字号随正文字号设置等比缩放。",
+      "插件系统新增侧边栏面板、通知、编辑器动作与任务查询 API，同时移除内置待办功能并迁移至官方插件市场中的「任务管理」插件（edgeever-tasks v0.7.0）；使用待办的用户请前往插件市场安装该插件。",
+      "「与我共享」侧边栏入口仅在实际存在共享给我的笔记时显示，减少无共享场景下的侧边栏干扰。",
+      "修复移动端 Web、Android 与 iOS 正文多列表格列宽被过度挤压为单字宽列的问题。"
     ],
     "ja": [
-      "デスクトップ版に組み込みのローカル ACP エージェントとして「OpenCode」を追加し、主要なインストール経路の自動検出と EdgeEver ノートアクセス連携に対応しました。@springeye（#976）に感謝します。",
-      "現在のクライアントでノートブックごとに並び順設定を記憶できるようになり、番号付きタイトル（1.2 と 1.10 などの章番号や一般的な漢数字の序数）の自然順ソートに対応しました（0114 までのデータベースマイグレーション適用後、既存ノートの索引はバックグラウンドで自動構築されます）。@sivdead（#1010）に感謝します。",
-      "公開共有ページと公開ノートブックサイトに「本文を広げる」表示切り替えを追加し、ワイド画面や縮小表示時にナビゲーション間のスペースを広く使えるようにしました。@sivdead（#1009）に感謝します。",
-      "モバイル版の添付ファイル操作メニューに「他のアプリで開く」を追加し、大容量 PDF などのキャッシュ済みファイルを外部リーダーやシステムアプリで直接開けるようにしました。",
-      "AI プロバイダーのリクエスト失敗時に HTTP ステータスコードだけでなく、ゲートウェイから返されたエラー理由を機密情報を伏せた上で表示するようにしました（モデル一覧取得・接続テスト・直接生成・AI サイドバーチャット・音声文字起こしに対応）。@springeye（#1013）に感謝します。",
-      "モバイル版での新規ノート作成時に共有インポートや新規アップロードした画像・添付ファイルが即時保存されない問題を修正し、アップロード完了後の即時保存・保存ステータス表示・バックグラウンド切り替え時の参照保護に対応しました。",
-      "認証時の最終使用日時更新の書き込みが失敗した際（D1 無料枠の日次書き込み上限到達時など）に、読み取り専用を含むリクエスト全体が HTTP 500 エラーになる問題を修正しました。@solider245（#1007）に感謝します。"
+      "ノート内テーブルで連続するセルの結合（横・縦）および結合セルの分割に対応し、ツールバーや右クリックメニューから操作でき、Markdown ソースモードや各プラットフォーム間で構造を保持します。",
+      "構造化テーブルで任意のテキスト列をノート入口として設定でき、行タイトルをクリックすると同じノートブック内に関連ノートを作成・開けるようになりました（双方向のタイトル同期と元テーブルへのリンクに対応。新しいデータベースマイグレーションが含まれます）。@sivdead（#1051）に感謝します。",
+      "構造化テーブルの長いセルをクリックすると、列幅を広げずに全文の閲覧・編集・コピーができるフローティングポップオーバーを表示するようにしました。",
+      "モバイル Web・Android・iOS エディタにドキュメントアウトラインドロワーを追加し、小さな画面でも見出し構造の確認やセクションへのジャンプが素早くできるようになりました。",
+      "Web・エクスポート・モバイルのデフォルト H1〜H6 見出しサイズ階層を見直し、テーブル見出しの文字サイズも本文サイズ設定に連動して拡大縮小するようにしました。",
+      "プラグインプラットフォームにサイドバー・通知・エディタアクション・タスク取得 API を追加し、組み込みの ToDo 機能を公式プラグインマーケットプレイスの Tasks プラグイン（edgeever-tasks v0.7.0）へ移行しました。ToDo をご利用の場合はマーケットプレイスからインストールしてください。",
+      "「共有されたノート」サイドバー項目は、実際に共有されたノートがある場合のみ表示されるようにしました。",
+      "モバイル Web・Android・iOS で複数列のテーブルが 1 語幅の極端に狭い列に潰れてしまう問題を修正しました。"
     ]
   }
 }
